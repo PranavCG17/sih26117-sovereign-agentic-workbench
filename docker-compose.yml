@@ -1,0 +1,29 @@
+services:
+  ollama-sovereign:
+    image: ollama/ollama:latest
+    container_name: sih26117-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_weights:/root/.ollama
+    restart: unless-stopped
+
+  agentic-workbench:
+    build: .
+    container_name: sih26117-workbench
+    ports:
+      - "8501:8501"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama-sovereign:11434
+      - SOVEREIGN_AIRGAP_ENFORCED=true
+      - DEPLOYMENT_MODE=on_premise
+      - PORT=8501
+    volumes:
+      - workbench_storage:/app/storage
+    depends_on:
+      - ollama-sovereign
+    restart: unless-stopped
+
+volumes:
+  ollama_weights:
+  workbench_storage:

@@ -1,0 +1,12 @@
+streamlit>=1.40.0,<2
+requests>=2.32.0,<3
+pydantic>=2.9.0,<3
+pandas>=2.2.0,<4
+numpy>=2.1.0,<3
+Pillow>=10.4.0,<14
+psutil>=5.9.0,<8
+pypdf>=5.0.0,<8
+altair>=5.0.0,<7
+fastapi>=0.115.0,<1
+uvicorn[standard]>=0.30.0,<1
+python-multipart>=0.0.12,<1
